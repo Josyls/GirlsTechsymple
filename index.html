@@ -1,0 +1,308 @@
+import os
+from weasyprint import HTML
+
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GirlsTech - Mulheres na Tecnologia</title>
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-dark: #5b4bc4;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --bg-light: #f8f9fa;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(253, 121, 168, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background-color: #e84393;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About / Mission */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Initiatives / Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pillar-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .pillar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2d3436;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navegação -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Girls<span>Tech</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#comunidade">Comunidade</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Empoderando Mulheres na Tecnologia</h1>
+            <p>Conectando, capacitando e inspirando a próxima geração de líderes, desenvolvedoras e analistas de tecnologia.</p>
+            <a href="#comunidade" class="btn">Faça Parte da Comunidade</a>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre">
+        <h2 class="section-title">Sobre o GirlsTech</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3>🚀 Nossa Missão</h3>
+                <p>Criar um ambiente seguro e acolhedor para impulsionar a presença feminina no mercado de tecnologia, oferecendo suporte contínuo para o desenvolvimento de carreira.</p>
+            </div>
+            <div class="card">
+                <h3>💜 Apoio & Mentoria</h3>
+                <p>Oferecemos suporte prático através de aulas, workshops, troca de experiências e mentoria técnica em áreas como análise de dados, programação e automação.</p>
+            </div>
+            <div class="card">
+                <h3>🌐 Conexão</h3>
+                <p>Uma rede forte de contatos e networking onde mulheres compartilham conhecimentos, oportunidades de vagas e crescem juntas no ecossistema tech.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares -->
+    <section id="pilares">
+        <h2 class="section-title">O Que Fazemos</h2>
+        <div class="pillars">
+            <div class="pillar-item">
+                <div class="pillar-icon">📊</div>
+                <h3>Análise de Dados & BI</h3>
+                <p>Capacitação prática em SQL, Power BI, Excel e Python para tomar decisões orientadas a dados.</p>
+            </div>
+            <div class="pillar-item">
+                <div class="pillar-icon">💻</div>
+                <h3>Desenvolvimento</h3>
+                <p>Aulas de lógica de programação, desenvolvimento web (HTML/CSS/JS) e automação de processos.</p>
+            </div>
+            <div class="pillar-item">
+                <div class="pillar-icon">🤝</div>
+                <h3>Comunidade & Mentoria</h3>
+                <p>Acompanhamento de carreira, preparação para entrevistas e liderança feminina em tecnologia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 GirlsTech. Desenvolvido para a comunidade por mulheres na tecnologia.</p>
+    </footer>
+
+</body>
+</html>
+"""
+
+# Save index.html
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("index.html criado com sucesso!")
